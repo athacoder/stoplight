@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stoplight"
+version = "0.1.0"
+description = "A/B tests that stay honest when you look early and when users affect each other"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2", "scipy>=1.14", "duckdb>=1.1", "typer>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist", "ruff>=0.8"]
+
+[project.scripts]
+stoplight = "stoplight.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
